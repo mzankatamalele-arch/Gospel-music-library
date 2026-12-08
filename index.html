@@ -1,54 +1,126 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
 <title>Gospel Music Library</title>
 <style>
+* { box-sizing: border-box; }
 body {
+  margin: 0;
   background: #101010;
   color: white;
-  font-family: Arial;
-  text-align: center;
+  font-family: Arial, sans-serif;
 }
 header {
-  color: gold;
-  padding: 30px;
+  background: #191919;
+  padding: 25px 15px;
+  text-align: center;
+  border-bottom: 2px solid #D4AF37;
 }
-.section {
+.logo { font-size: 27px; color: #D4AF37; font-weight: bold; }
+.tagline { color: #ccc; font-size: 13px; }
+main { padding: 18px; max-width: 650px; margin: auto; }
+h2 { color: #D4AF37; font-size: 19px; }
+.search {
+  width: 100%;
+  padding: 15px;
+  border-radius: 25px;
+  border: 1px solid #D4AF37;
   background: #222;
-  border: 1px solid gold;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 15px;
+  color: white;
+  font-size: 16px;
+  margin: 15px 0;
 }
-h2 { color: gold; }
+.category {
+  background: #202020;
+  border: 1px solid #A98520;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.category h3 { color: #D4AF37; margin: 0 0 7px; }
+.category p { color: #ccc; margin: 0; font-size: 14px; }
+.category:active { background: #333; }
+footer {
+  text-align: center;
+  color: #999;
+  padding: 25px;
+  font-size: 12px;
+}
 </style>
 </head>
 <body>
 <header>
-<h1>Gospel Music Library</h1>
-<p>Faith • Music • Worship</p>
+<div class="logo">♫ GOSPEL MUSIC LIBRARY</div>
+<p class="tagline">FAITH • MUSIC • WORSHIP</p>
 </header>
-<div class="section">
-<h2>Zambian Gospel</h2>
-<p>Gospel music from Zambia</p>
+
+<main>
+<h2>Welcome to Gospel Music Library</h2>
+<p>Explore Christian music, hymns and worship resources.</p>
+
+<input class="search" id="search"
+placeholder="Search music and lessons..."
+oninput="searchMusic()">
+
+<h2>Explore Library</h2>
+
+<div id="categories">
+<div class="category">
+<h3>Zambian Gospel</h3>
+<p>Discover gospel music from Zambia.</p>
 </div>
-<div class="section">
-<h2>South African Gospel</h2>
-<p>Gospel music from South Africa</p>
+
+<div class="category">
+<h3>South African Gospel</h3>
+<p>Explore South African gospel music.</p>
 </div>
-<div class="section">
-<h2>International Gospel</h2>
-<p>Gospel music from around the world</p>
+
+<div class="category">
+<h3>International Gospel</h3>
+<p>Christian music from around the world.</p>
 </div>
-<div class="section">
-<h2>Traditional Hymns</h2>
-<p>Christian hymns</p>
+
+<div class="category">
+<h3>Traditional Hymns</h3>
+<p>Classic Christian hymns and worship.</p>
 </div>
-<div class="section">
-<h2>Guitar Lessons</h2>
-<p>Gospel guitar chords and lessons</p>
+
+<div class="category">
+<h3>Guitar Chords & Lessons</h3>
+<p>Learn chords and play gospel songs.</p>
 </div>
+
+<div class="category">
+<h3>Offline Library</h3>
+<p>Access saved resources without internet.</p>
+</div>
+</div>
+</main>
+
+<footer>
+Gospel Music Library © 2026
+<br>Faith • Music • Worship
+</footer>
+
+<script>
+function searchMusic() {
+  const query = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".category").forEach(item => {
+    item.style.display = item.innerText.toLowerCase().includes(query)
+      ? "block" : "none";
+  });
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
 </body>
-  </html>
-<script>if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./service-worker.js"); }</script>
+</html>
