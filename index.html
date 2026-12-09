@@ -124,3 +124,52 @@ if ("serviceWorker" in navigator) {
 </script>
 </body>
 </html>
+
+<section style="padding:20px;background:#151515;color:white;">
+<h2 style="color:#D4AF37;">♫ Music Library</h2>
+
+<input id="songSearch"
+placeholder="Search songs or artists..."
+oninput="filterSongs()"
+style="width:100%;padding:14px;border-radius:20px;background:#222;color:white;border:1px solid gold;">
+
+<div id="songList">
+
+<div class="category">
+<h3>Zambian Gospel</h3>
+<p>Build your Zambian gospel collection here.</p>
+</div>
+
+<div class="category">
+<h3>South African Gospel</h3>
+<p>Explore South African worship music.</p>
+</div>
+
+<div class="category">
+<h3>International Gospel</h3>
+<p>Discover international Christian music.</p>
+</div>
+
+<div class="category">
+<h3>Traditional Hymns</h3>
+<p>Explore timeless Christian hymns.</p>
+</div>
+
+<div class="category">
+<h3>Guitar Chords</h3>
+<p>Learn to play gospel songs on guitar.</p>
+</div>
+
+</div>
+</section>
+
+<script>
+function filterSongs() {
+const search = document.getElementById("songSearch").value.toLowerCase();
+document.querySelectorAll("#songList .category").forEach(item => {
+item.style.display = item.innerText.toLowerCase().includes(search) ? "block" : "none";
+});
+}
+</script>
+  </body>
+  
